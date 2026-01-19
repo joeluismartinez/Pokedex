@@ -2,8 +2,11 @@ import { createInterface } from "readline";
 import { exitCommand } from "./commands/command_exit.js";
 import { helpCommand } from "./commands/command_help.js";
 import { mapCommand } from "./commands/command_map.js";
+import { PokeAPI } from "./pokeapi.js";
+import { mapBackCommand } from "./commands/command_mapb.js";
 export function initState() {
     const commands = getCommands();
+    const pokeAPI = new PokeAPI();
     const rl = createInterface({
         input: process.stdin,
         output: process.stdout,
@@ -12,6 +15,9 @@ export function initState() {
     const state = {
         readline: rl,
         commands: commands,
+        pokeAPI: pokeAPI,
+        nextLocationsURL: "",
+        prevLocationsURL: "",
     };
     return state;
 }
@@ -31,6 +37,11 @@ export function getCommands() {
             name: "map",
             description: "Maps poke location",
             callback: mapCommand,
+        },
+        mapb: {
+            name: "mapb",
+            description: "Maps back to the previous location",
+            callback: mapBackCommand,
         }
     };
 }

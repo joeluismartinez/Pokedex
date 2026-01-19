@@ -1,6 +1,14 @@
-import { PokeAPI } from "../pokeapi.js";
-export function mapCommand() {
-    console.log('Pokedex> Map');
-    const resp = new PokeAPI();
-    let results = resp.fetchLocations("location-area");
+export async function mapCommand(state) {
+    console.log("Pokedex > map");
+    if (state.nextLocationsURL !== "") {
+        let results = await state.pokeAPI.fetchLocations(state.nextLocationsURL);
+        console.log(results);
+        state.nextLocationsURL = results.next ?? "";
+        state.prevLocationsURL = results.previous ?? "";
+    }
+    else {
+        let results = await state.pokeAPI.fetchLocations();
+        console.log(results);
+        state.nextLocationsURL = results.next ?? "";
+    }
 }
