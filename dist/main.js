@@ -1,2 +1,4 @@
 import { startREPL } from "./repl.js";
-startREPL();
+import { initState } from "./state.js";
+const state = initState();
+startREPL(state);

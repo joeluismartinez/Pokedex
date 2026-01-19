@@ -7,7 +7,8 @@
     "build": "tsc",
     "start": "node dist/main.js",
     "dev": "tsc && node dist/main.js",
-    "test": "vitest --run"
+    "test": "vitest --run",
+    "test-api": "tsc && node dist/test-pokeapi.js"
   },
   "keywords": [],
   "author": "",
