@@ -2,23 +2,26 @@ import { createInterface, Interface } from "readline";
 import { exitCommand } from "./commands/command_exit.js";
 import { helpCommand } from "./commands/command_help.js";
 import { mapCommand } from "./commands/command_map.js";
-
-
+import { PokeAPI } from "./pokeapi.js";
 
 export interface State {
   readline: Interface;
   commands: Record<string, CLICommand>;
+  pokeAPI: PokeAPI;
+  nextLocationsURL: string;
+  prevLocationsURL: string;
 }
 
 export type CLICommand = {
   name: string;
   description: string;
-  callback: (state: State) => void;
+  callback: (state: State) => Promise<void>;
 };
 
 export function initState(): State {
 
   const commands = getCommands();
+  const pokeAPI = new PokeAPI();
 
   const rl = createInterface({
     input: process.stdin,
@@ -29,6 +32,9 @@ export function initState(): State {
   const state: State = {
     readline: rl,
     commands: commands,
+    pokeAPI: pokeAPI,
+    nextLocationsURL: "",
+    prevLocationsURL: "",
   };
 
   return state;

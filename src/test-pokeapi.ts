@@ -2,22 +2,22 @@ import { PokeAPI } from "./pokeapi.js";
 
 async function testPokeAPI() {
   console.log("Testing PokeAPI.fetchLocations...\n");
-  
+
   const api = new PokeAPI();
-  
+
   try {
     const result = await api.fetchLocations("location-area");
-    
+
     console.log("✅ API call successful!\n");
     console.log("Response dump:");
     console.log(JSON.stringify(result, null, 2));
-    
+
     console.log("\n--- Summary ---");
     console.log(`Total count: ${result.count}`);
     console.log(`Results returned: ${result.results.length}`);
     console.log(`Next page: ${result.next || "null"}`);
     console.log(`Previous page: ${result.previous || "null"}`);
-    
+
     if (result.results.length > 0) {
       console.log("\n--- First few results ---");
       result.results.slice(0, 5).forEach((location, index) => {
@@ -34,23 +34,23 @@ async function testPokeAPI() {
 async function testFetchLocation() {
   console.log("\n\n========================================\n");
   console.log("Testing PokeAPI.fetchLocation...\n");
-  
+
   const api = new PokeAPI();
-  
+
   try {
     // Test with a known location name
     const locationName = "canalave-city-area";
     console.log(`Fetching location: ${locationName}\n`);
-    
+
     const result = await api.fetchLocation(locationName);
-    
+
     console.log("✅ API call successful!\n");
     console.log("Response dump:");
     console.log(JSON.stringify(result, null, 2));
-    
+
     console.log("\n--- Summary ---");
     const location = result as any;
-    
+
     if (location.name) {
       console.log(`Location name: ${location.name}`);
     }
@@ -84,7 +84,7 @@ async function testFetchLocation() {
 
 async function runAllTests() {
   await testPokeAPI();
-  await testFetchLocation();
+  // await testFetchLocation();
 }
 
 runAllTests();

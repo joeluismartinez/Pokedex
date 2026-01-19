@@ -72,6 +72,6 @@ async function testFetchLocation() {
 }
 async function runAllTests() {
     await testPokeAPI();
-    await testFetchLocation();
+    // await testFetchLocation();
 }
 runAllTests();

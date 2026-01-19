@@ -1,11 +1,11 @@
 import { State } from "./state";
 
-export function startREPL(state: State): void {
+export async function startREPL(state: State): Promise<void> {
 
   const rl = state.readline;
   rl.prompt();
 
-  rl.on("line", (line: string) => {
+  rl.on("line", async (line: string) => {
     const cleaned = cleanInput(line);
     if (cleaned.length === 0) {
       rl.prompt();
@@ -20,7 +20,11 @@ export function startREPL(state: State): void {
       return;
     }
 
-    state.commands[command].callback(state);
+    try {
+      await state.commands[command].callback(state);
+    } catch (err) {
+      console.error("Command error:", err);
+    }
     rl.prompt();
   });
 
