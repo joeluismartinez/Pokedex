@@ -4,6 +4,7 @@ import { helpCommand } from "./commands/command_help.js";
 import { mapCommand } from "./commands/command_map.js";
 import { PokeAPI } from "./pokeapi.js";
 import { mapBackCommand } from "./commands/command_mapb.js";
+import { exploreCommand } from "./commands/command_explore.js";
 
 export interface State {
   readline: Interface;
@@ -13,10 +14,17 @@ export interface State {
   prevLocationsURL: string;
 }
 
+export type StateCallback = (state: State, ...args: any[]) => Promise<void>;
+
 export type CLICommand = {
   name: string;
   description: string;
-  callback: (state: State) => Promise<void>;
+  callback: StateCallback;
+  parameters?: {
+    name: string;
+    description: string;
+    required: boolean;
+  }[];
 };
 
 export function initState(): State {
@@ -62,6 +70,18 @@ export function getCommands(): Record<string, CLICommand> {
     name: "mapb",
     description: "Maps back to the previous location",
     callback: mapBackCommand,
-  }
+  },
+  explore: {
+    name: "explore",
+    description: "Explores the location",
+    callback: exploreCommand,
+      parameters: [
+        {
+          name: "locationName",
+          description: "The name of the location to explore",
+          required: false,
+        },
+      ],
+  },
   };
 }

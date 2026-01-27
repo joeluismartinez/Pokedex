@@ -17,6 +17,9 @@ export class PokeAPI {
         method: "GET",
         mode: "cors",
       });
+      if (!response.ok) {
+        throw new Error(`Failed to fetch locations from ${pageURL}: ${response.status} ${response.statusText}`);
+      }
       cache.addToCache(pageURL, response);
       return response.json();
     } catch (error) {
@@ -25,11 +28,15 @@ export class PokeAPI {
     }
   }
 
-  async fetchLocation(locationName: string): Promise<Location> {
+  async fetchLocation(locationName: string): Promise<any> {
     const response = await fetch(`${PokeAPI.baseURL}/location-area/${locationName}`, {
       method: "GET",
       mode: "cors",
     });
+
+    if (!response.ok) {
+      throw new Error(`Location not found: ${locationName}`);
+    }
 
     return response.json()
   }
@@ -46,6 +53,6 @@ export type ShallowLocations = {
 };
 
 export type Location = {
-  name: string;
-  url: string;
+    name: string;
+    url: string;
 };

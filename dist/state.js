@@ -4,6 +4,7 @@ import { helpCommand } from "./commands/command_help.js";
 import { mapCommand } from "./commands/command_map.js";
 import { PokeAPI } from "./pokeapi.js";
 import { mapBackCommand } from "./commands/command_mapb.js";
+import { exploreCommand } from "./commands/command_explore.js";
 export function initState() {
     const commands = getCommands();
     const pokeAPI = new PokeAPI();
@@ -42,6 +43,18 @@ export function getCommands() {
             name: "mapb",
             description: "Maps back to the previous location",
             callback: mapBackCommand,
-        }
+        },
+        explore: {
+            name: "explore",
+            description: "Explores the location",
+            callback: exploreCommand,
+            parameters: [
+                {
+                    name: "locationName",
+                    description: "The name of the location to explore",
+                    required: false,
+                },
+            ],
+        },
     };
 }

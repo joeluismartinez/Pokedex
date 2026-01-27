@@ -8,13 +8,14 @@ export async function startREPL(state) {
             return;
         }
         const command = cleaned[0];
+        const args = cleaned.slice(1);
         if (!(command in state.commands)) {
             console.log(`Unknown command: ${command}`);
             rl.prompt();
             return;
         }
         try {
-            await state.commands[command].callback(state);
+            await state.commands[command].callback(state, ...args);
         }
         catch (err) {
             console.error("Command error:", err);
@@ -27,7 +28,7 @@ export function cleanInput(input) {
     return input
         .trim()
         .toLowerCase()
-        .replace(/[^a-zA-Z ]/g, "")
+        .replace(/[^a-zA-Z -]/g, "")
         .split(" ")
         .filter((el) => el !== "");
 }

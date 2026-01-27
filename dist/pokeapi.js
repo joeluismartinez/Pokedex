@@ -14,6 +14,9 @@ export class PokeAPI {
                 method: "GET",
                 mode: "cors",
             });
+            if (!response.ok) {
+                throw new Error(`Failed to fetch locations from ${pageURL}: ${response.status} ${response.statusText}`);
+            }
             cache.addToCache(pageURL, response);
             return response.json();
         }
@@ -27,6 +30,9 @@ export class PokeAPI {
             method: "GET",
             mode: "cors",
         });
+        if (!response.ok) {
+            throw new Error(`Location not found: ${locationName}`);
+        }
         return response.json();
     }
 }
