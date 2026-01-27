@@ -2,7 +2,11 @@ import { State } from "../state.js";
 
 export async function mapCommand(state: State): Promise<void> {
   if (state.nextLocationsURL !== "") {
+    
+    console.time('fetch locations forwards');
     let results = await state.pokeAPI.fetchLocations(state.nextLocationsURL);
+    console.timeEnd('fetch locations forwards');
+
     for (const result of results.results) {
       console.log(result.name);
     }

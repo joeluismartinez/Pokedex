@@ -20,6 +20,9 @@ export class Cache {
     stopReapLoop() {
         clearInterval(this.reapIntervalId);
     }
+    getKey(key) {
+        return this.cache.has(key);
+    }
     reap() {
         this.cache.forEach((entry, key) => {
             if (entry.createdAt < Date.now() - this.interval) {

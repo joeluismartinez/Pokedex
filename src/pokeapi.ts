@@ -5,6 +5,7 @@ export class PokeAPI {
 
   async fetchLocations(pageURL?: string): Promise<ShallowLocations> {
     let cache = new Cache(1000);
+
     if (pageURL === undefined) {
       pageURL = `${PokeAPI.baseURL}/location-area`;
     }
@@ -12,6 +13,7 @@ export class PokeAPI {
     if (cache.getFromCache(pageURL) !== undefined) {
       return cache.getFromCache(pageURL);
     }
+
     try {
       const response = await fetch(pageURL, {
         method: "GET",
@@ -29,6 +31,12 @@ export class PokeAPI {
   }
 
   async fetchLocation(locationName: string): Promise<any> {
+    let cache = new Cache(1000);
+
+    if (cache.getKey(locationName)) {
+      return cache.getFromCache(locationName);
+    }
+
     const response = await fetch(`${PokeAPI.baseURL}/location-area/${locationName}`, {
       method: "GET",
       mode: "cors",
@@ -38,7 +46,9 @@ export class PokeAPI {
       throw new Error(`Location not found: ${locationName}`);
     }
 
-    return response.json()
+    cache.addToCache(locationName, response.json);
+    
+    return response.json();
   }
 }
 

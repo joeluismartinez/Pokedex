@@ -26,6 +26,10 @@ export class PokeAPI {
         }
     }
     async fetchLocation(locationName) {
+        let cache = new Cache(1000);
+        if (cache.getKey(locationName)) {
+            return cache.getFromCache(locationName);
+        }
         const response = await fetch(`${PokeAPI.baseURL}/location-area/${locationName}`, {
             method: "GET",
             mode: "cors",
@@ -33,6 +37,7 @@ export class PokeAPI {
         if (!response.ok) {
             throw new Error(`Location not found: ${locationName}`);
         }
+        cache.addToCache(locationName, response.json);
         return response.json();
     }
 }

@@ -31,6 +31,10 @@ export class Cache {
     clearInterval(this.reapIntervalId);
   }
 
+  public getKey(key: string) {
+    return this.cache.has(key);
+  }
+
   private reap() {
     this.cache.forEach((entry, key) => {
       if (entry.createdAt < Date.now() - this.interval) {
