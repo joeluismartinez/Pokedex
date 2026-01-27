@@ -6,4 +6,5 @@ export async function helpCommand() {
     console.log("map: Maps the location");
     console.log("mapb: Maps back to the previous location");
     console.log("explore: Explores the location");
+    console.log("catch: Catches the pokemon");
 }

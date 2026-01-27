@@ -5,6 +5,7 @@ import { mapCommand } from "./commands/command_map.js";
 import { PokeAPI } from "./pokeapi.js";
 import { mapBackCommand } from "./commands/command_mapb.js";
 import { exploreCommand } from "./commands/command_explore.js";
+import { catchCommand } from "./commands/command_catch.js";
 
 export interface State {
   readline: Interface;
@@ -70,6 +71,18 @@ export function getCommands(): Record<string, CLICommand> {
     name: "mapb",
     description: "Maps back to the previous location",
     callback: mapBackCommand,
+  },
+  catch: {
+    name: "catch",
+    description: "Catches the pokemon",
+    callback: catchCommand,
+    parameters: [
+      {
+        name: "pokemonName",
+        description: "The name of the pokemon to catch",
+        required: true,
+      },
+    ],
   },
   explore: {
     name: "explore",

@@ -1,8 +1,8 @@
 export async function mapCommand(state) {
     if (state.nextLocationsURL !== "") {
-        console.time('fetchLocations');
+        console.time('fetch locations forwards');
         let results = await state.pokeAPI.fetchLocations(state.nextLocationsURL);
-        console.timeEnd('fetchLocations');
+        console.timeEnd('fetch locations forwards');
         for (const result of results.results) {
             console.log(result.name);
         }

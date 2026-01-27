@@ -4,9 +4,9 @@ export async function exploreCommand(state, locationName) {
         return;
     }
     try {
-        console.time('fetchLocation');
+        console.time('explore location');
         let location = await state.pokeAPI.fetchLocation(locationName);
-        console.timeEnd('fetchLocation');
+        console.timeEnd('explore location');
         console.log(`Exploring ${locationName}... \nFound Pokemon:`);
         for (const pokemon of location['pokemon_encounters']) {
             console.log(`- ${pokemon.pokemon.name}`);
