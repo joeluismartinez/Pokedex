@@ -50,6 +50,22 @@ export class PokeAPI {
     
     return response.json();
   }
+
+  async fetchPokemonInformation(pokemonName: string): Promise<any> {
+    try {
+      const response = await fetch(`${PokeAPI.baseURL}/pokemon/${pokemonName}`, {
+        method: "GET",
+        mode: "cors",
+      });
+    if (!response.ok) {
+      throw new Error(`Pokemon not found: ${pokemonName}`);
+    }
+    return response.json();
+  } catch (error) {
+    console.error(`Error fetching pokemon information for ${pokemonName}:`, error);
+      throw error;
+    }
+  }
 }
 
 export type ShallowLocations = {

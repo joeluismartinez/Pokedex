@@ -40,4 +40,20 @@ export class PokeAPI {
         cache.addToCache(locationName, response.json);
         return response.json();
     }
+    async fetchPokemonInformation(pokemonName) {
+        try {
+            const response = await fetch(`${PokeAPI.baseURL}/pokemon/${pokemonName}`, {
+                method: "GET",
+                mode: "cors",
+            });
+            if (!response.ok) {
+                throw new Error(`Pokemon not found: ${pokemonName}`);
+            }
+            return response.json();
+        }
+        catch (error) {
+            console.error(`Error fetching pokemon information for ${pokemonName}:`, error);
+            throw error;
+        }
+    }
 }

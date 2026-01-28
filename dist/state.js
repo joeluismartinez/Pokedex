@@ -6,6 +6,11 @@ import { PokeAPI } from "./pokeapi.js";
 import { mapBackCommand } from "./commands/command_mapb.js";
 import { exploreCommand } from "./commands/command_explore.js";
 import { catchCommand } from "./commands/command_catch.js";
+import { z } from "zod";
+export const Pokemon = z.object({
+    name: z.string().describe("The name of the pokemon"),
+    base_experience: z.number().describe("The base experience of the pokemon"),
+});
 export function initState() {
     const commands = getCommands();
     const pokeAPI = new PokeAPI();
@@ -20,6 +25,7 @@ export function initState() {
         pokeAPI: pokeAPI,
         nextLocationsURL: "",
         prevLocationsURL: "",
+        pokemon: {},
     };
     return state;
 }

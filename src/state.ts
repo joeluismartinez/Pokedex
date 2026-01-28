@@ -6,6 +6,14 @@ import { PokeAPI } from "./pokeapi.js";
 import { mapBackCommand } from "./commands/command_mapb.js";
 import { exploreCommand } from "./commands/command_explore.js";
 import { catchCommand } from "./commands/command_catch.js";
+import { z } from "zod";
+
+export const Pokemon = z.object({
+  name: z.string().describe("The name of the pokemon"),
+  base_experience: z.number().describe("The base experience of the pokemon"),
+});
+
+export type Pokemon = z.infer<typeof Pokemon>;
 
 export interface State {
   readline: Interface;
@@ -13,6 +21,7 @@ export interface State {
   pokeAPI: PokeAPI;
   nextLocationsURL: string;
   prevLocationsURL: string;
+  pokemon: Record<string, Pokemon>;
 }
 
 export type StateCallback = (state: State, ...args: any[]) => Promise<void>;
@@ -45,6 +54,7 @@ export function initState(): State {
     pokeAPI: pokeAPI,
     nextLocationsURL: "",
     prevLocationsURL: "",
+    pokemon: {},
   };
 
   return state;
