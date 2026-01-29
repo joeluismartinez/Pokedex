@@ -7,6 +7,7 @@ import { mapBackCommand } from "./commands/command_mapb.js";
 import { exploreCommand } from "./commands/command_explore.js";
 import { catchCommand } from "./commands/command_catch.js";
 import { inspectCommand } from "./commands/command_inspect.js";
+import { pokedexCommand } from "./commands/command_pokedex.js";
 import { z } from "zod";
 
 export const Pokemon = z.object({
@@ -136,6 +137,11 @@ export function getCommands(): Record<string, CLICommand> {
           required: true,
         },
       ],
+    },
+    pokedex: {
+      name: "pokedex",
+      description: "Displays the pokedex",
+      callback: pokedexCommand,
     },
   };
 }

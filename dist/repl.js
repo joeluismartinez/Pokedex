@@ -25,10 +25,10 @@ export async function startREPL(state) {
     rl.on("close", rl.close);
 }
 export function cleanInput(input) {
-    return input
+    return (input
         .trim()
         .toLowerCase()
-        .replace(/[^a-zA-Z -]/g, "")
+        // .replace(/[^a-zA-Z -]/g, "")
         .split(" ")
-        .filter((el) => el !== "");
+        .filter((el) => el !== ""));
 }

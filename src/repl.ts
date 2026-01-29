@@ -1,7 +1,6 @@
 import { State } from "./state";
 
 export async function startREPL(state: State): Promise<void> {
-
   const rl = state.readline;
   rl.prompt();
 
@@ -30,14 +29,14 @@ export async function startREPL(state: State): Promise<void> {
   });
 
   rl.on("close", rl.close);
-    
 }
 
 export function cleanInput(input: string): string[] {
-  return input
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-zA-Z -]/g, "")
-    .split(" ")
-    .filter((el) => el !== "");
+  return (
+    input
+      .trim()
+      .toLowerCase()
+      .split(" ")
+      .filter((el) => el !== "")
+  );
 }
