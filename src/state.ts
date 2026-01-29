@@ -6,11 +6,31 @@ import { PokeAPI } from "./pokeapi.js";
 import { mapBackCommand } from "./commands/command_mapb.js";
 import { exploreCommand } from "./commands/command_explore.js";
 import { catchCommand } from "./commands/command_catch.js";
+import { inspectCommand } from "./commands/command_inspect.js";
 import { z } from "zod";
 
 export const Pokemon = z.object({
-  name: z.string().describe("The name of the pokemon"),
-  base_experience: z.number().describe("The base experience of the pokemon"),
+  name: z.string(),
+  base_experience: z.number(),
+  height: z.number(),
+  weight: z.number(),
+  stats: z
+    .array(
+      z.object({
+        base_stat: z.number(),
+        stat: z.object({ name: z.string() }),
+      }),
+    )
+    .transform((stats) =>
+      stats.map((s) => ({ name: s.stat.name, base_stat: s.base_stat })),
+    ),
+  types: z
+    .array(
+      z.object({
+        type: z.object({ name: z.string() }),
+      }),
+    )
+    .transform((types) => types.map((t) => ({ name: t.type.name }))),
 });
 
 export type Pokemon = z.infer<typeof Pokemon>;
@@ -38,14 +58,13 @@ export type CLICommand = {
 };
 
 export function initState(): State {
-
   const commands = getCommands();
   const pokeAPI = new PokeAPI();
 
   const rl = createInterface({
     input: process.stdin,
     output: process.stdout,
-    prompt: "Pokedex> "
+    prompt: "Pokedex> ",
   });
 
   const state: State = {
@@ -72,32 +91,32 @@ export function getCommands(): Record<string, CLICommand> {
       description: "Displays a help message",
       callback: helpCommand,
     },
-  map: {
-    name: "map",
-    description: "Maps poke location",
-    callback: mapCommand,
-  },
-  mapb: {
-    name: "mapb",
-    description: "Maps back to the previous location",
-    callback: mapBackCommand,
-  },
-  catch: {
-    name: "catch",
-    description: "Catches the pokemon",
-    callback: catchCommand,
-    parameters: [
-      {
-        name: "pokemonName",
-        description: "The name of the pokemon to catch",
-        required: true,
-      },
-    ],
-  },
-  explore: {
-    name: "explore",
-    description: "Explores the location",
-    callback: exploreCommand,
+    map: {
+      name: "map",
+      description: "Maps poke location",
+      callback: mapCommand,
+    },
+    mapb: {
+      name: "mapb",
+      description: "Maps back to the previous location",
+      callback: mapBackCommand,
+    },
+    catch: {
+      name: "catch",
+      description: "Catches the pokemon",
+      callback: catchCommand,
+      parameters: [
+        {
+          name: "pokemonName",
+          description: "The name of the pokemon to catch",
+          required: true,
+        },
+      ],
+    },
+    explore: {
+      name: "explore",
+      description: "Explores the location",
+      callback: exploreCommand,
       parameters: [
         {
           name: "locationName",
@@ -105,6 +124,18 @@ export function getCommands(): Record<string, CLICommand> {
           required: false,
         },
       ],
-  },
+    },
+    inspect: {
+      name: "inspect",
+      description: "Inspects the pokemon",
+      callback: inspectCommand,
+      parameters: [
+        {
+          name: "pokemonName",
+          description: "The name of the pokemon to inspect",
+          required: true,
+        },
+      ],
+    },
   };
 }
