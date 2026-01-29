@@ -30,7 +30,7 @@ describe("PokeAPI", () => {
 
     it("should handle API errors gracefully", async () => {
       const api = new PokeAPI();
-      
+
       // Test with an invalid endpoint
       expect(api.fetchLocations("invalid-endpoint-12345")).rejects.toThrow();
     });
@@ -42,12 +42,19 @@ describe("PokeAPI", () => {
         next: "https://pokeapi.co/api/v2/location-area/?offset=20&limit=20",
         previous: null,
         results: [
-          { name: "canalave-city-area", url: "https://pokeapi.co/api/v2/location-area/1/" },
-          { name: "eterna-city-area", url: "https://pokeapi.co/api/v2/location-area/2/" },
+          {
+            name: "canalave-city-area",
+            url: "https://pokeapi.co/api/v2/location-area/1/",
+          },
+          {
+            name: "eterna-city-area",
+            url: "https://pokeapi.co/api/v2/location-area/2/",
+          },
         ],
       };
 
       global.fetch = vi.fn().mockResolvedValue({
+        ok: true,
         json: async () => mockResponse,
       });
 
@@ -57,7 +64,7 @@ describe("PokeAPI", () => {
       expect(result).toEqual(mockResponse);
       expect(global.fetch).toHaveBeenCalledWith(
         "https://pokeapi.co/api/v2/location-area",
-        { method: "GET", mode: "cors" }
+        { method: "GET", mode: "cors" },
       );
 
       // Clean up

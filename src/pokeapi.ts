@@ -19,8 +19,11 @@ export class PokeAPI {
         method: "GET",
         mode: "cors",
       });
+
       if (!response.ok) {
-        throw new Error(`Failed to fetch locations from ${pageURL}: ${response.status} ${response.statusText}`);
+        throw new Error(
+          `Failed to fetch locations from ${pageURL}: ${response.status} ${response.statusText}`,
+        );
       }
       cache.addToCache(pageURL, response);
       return response.json();
@@ -37,32 +40,41 @@ export class PokeAPI {
       return cache.getFromCache(locationName);
     }
 
-    const response = await fetch(`${PokeAPI.baseURL}/location-area/${locationName}`, {
-      method: "GET",
-      mode: "cors",
-    });
+    const response = await fetch(
+      `${PokeAPI.baseURL}/location-area/${locationName}`,
+      {
+        method: "GET",
+        mode: "cors",
+      },
+    );
 
     if (!response.ok) {
       throw new Error(`Location not found: ${locationName}`);
     }
 
     cache.addToCache(locationName, response.json);
-    
+
     return response.json();
   }
 
   async fetchPokemonInformation(pokemonName: string): Promise<any> {
     try {
-      const response = await fetch(`${PokeAPI.baseURL}/pokemon/${pokemonName}`, {
-        method: "GET",
-        mode: "cors",
-      });
-    if (!response.ok) {
-      throw new Error(`Pokemon not found: ${pokemonName}`);
-    }
-    return response.json();
-  } catch (error) {
-    console.error(`Error fetching pokemon information for ${pokemonName}:`, error);
+      const response = await fetch(
+        `${PokeAPI.baseURL}/pokemon/${pokemonName}`,
+        {
+          method: "GET",
+          mode: "cors",
+        },
+      );
+      if (!response.ok) {
+        throw new Error(`Pokemon not found: ${pokemonName}`);
+      }
+      return response.json();
+    } catch (error) {
+      console.error(
+        `Error fetching pokemon information for ${pokemonName}:`,
+        error,
+      );
       throw error;
     }
   }
@@ -79,6 +91,6 @@ export type ShallowLocations = {
 };
 
 export type Location = {
-    name: string;
-    url: string;
+  name: string;
+  url: string;
 };
